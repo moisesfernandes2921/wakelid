@@ -1,6 +1,6 @@
 import Foundation
 
-private let logURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/Acordado.log")
+private let logURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/WakeLid.log")
 
 func log(_ msg: String) {
     let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd HH:mm:ss"

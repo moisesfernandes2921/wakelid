@@ -1,7 +1,7 @@
 import Foundation
 import AppKit
 
-/// Modo "tampa fechada": pmset disablesleep via sudo -n (regra em /etc/sudoers.d/acordado).
+/// Modo "tampa fechada": pmset disablesleep via sudo -n (regra em /etc/sudoers.d/wakelid).
 enum Tampa {
     @discardableResult
     static func executar(_ caminho: String, _ args: [String]) -> (codigo: Int32, saida: String) {

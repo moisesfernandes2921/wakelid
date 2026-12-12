@@ -85,15 +85,15 @@ for ruim in ["", "-x", ".x", "a b", "a\nb", "a;b", "a'b", "a\"b", "a$b", "a`b", 
 eq(usuarioSudoersValido(String(repeating: "a", count: 32)), true, "32 caracteres")
 let cmd = comandoInstalarSudoers(regra: regraOk) ?? ""
 eq(cmd.contains("/usr/bin/mktemp"), true, "temporário criado por mktemp")
-eq(cmd.contains("/usr/sbin/visudo -cf \"$T\" && /usr/bin/install -m 0440 -o root -g wheel \"$T\" /etc/sudoers.d/acordado"), true, "visudo antes de install 0440 root:wheel")
+eq(cmd.contains("/usr/sbin/visudo -cf \"$T\" && /usr/bin/install -m 0440 -o root -g wheel \"$T\" /etc/sudoers.d/wakelid"), true, "visudo antes de install 0440 root:wheel")
 eq(cmd.contains("/tmp/") || cmd.contains(NSTemporaryDirectory()), false, "sem caminho previsível")
 eq(comandoInstalarSudoers(regra: "a'b ALL=(root) NOPASSWD: x\n"), nil, "aspas simples recusadas")
 eq(comandoInstalarSudoers(regra: "a ALL=(root) NOPASSWD: x\nb ALL=(ALL) NOPASSWD: ALL\n"), nil, "regra de várias linhas recusada")
-eq(comandoRemoverSudoers, "/bin/rm -f /etc/sudoers.d/acordado", "remoção só desse arquivo")
+eq(comandoRemoverSudoers, "/bin/rm -f /etc/sudoers.d/wakelid", "remoção só desse arquivo")
 eq(escaparAppleScript("a\"b\\c"), "a\\\"b\\\\c", "escape do AppleScript")
 
 // Roda o shell de verdade (sem root): confere que o printf do comando gera exatamente a regra, e que o visudo aceita a regra.
-let tmp = NSTemporaryDirectory() + "acordado-teste-\(getpid())"
+let tmp = NSTemporaryDirectory() + "wakelid-teste-\(getpid())"
 defer { try? FileManager.default.removeItem(atPath: tmp) }
 func sh(_ c: String) -> (Int32, String) {
     let p = Process(); p.executableURL = URL(fileURLWithPath: "/bin/sh"); p.arguments = ["-c", c]

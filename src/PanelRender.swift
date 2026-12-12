@@ -20,7 +20,7 @@ func renderPanelPNG(model: PanelModel, dark: Bool, to url: URL) -> Bool {
     do { try png.write(to: url); return true } catch { return false }
 }
 
-/// `Acordado --render-preview <pasta>`: só dados de exemplo; não toca em assertions, pmset, sudo nem defaults.
+/// `WakeLid --render-preview <pasta>`: só dados de exemplo; não toca em assertions, pmset, sudo nem defaults.
 func runPreview(dir: String) {
     _ = NSApplication.shared
     NSApp.setActivationPolicy(.prohibited)

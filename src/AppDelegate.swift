@@ -10,7 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
     let ud = UserDefaults.standard
     var timer: Timer?
     var relogio: Timer?
-    let teste = Int(ProcessInfo.processInfo.environment["ACORDADO_TESTE_MINUTOS"] ?? "")
+    let teste = Int(ProcessInfo.processInfo.environment["WAKELID_TESTE_MINUTOS"] ?? "")
 
     // Cache do estado do sistema (pmset/sudo rodam processos; só relê ao abrir o painel, no vigia e após ações da tampa)
     var tampaCache = false
@@ -90,7 +90,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         if popover.isShown { popover.performClose(nil) }
         if painelFlutuante == nil {
             let p = NSPanel(contentViewController: NSHostingController(rootView: PanelView(m: model)))
-            p.title = "Acordado"
+            p.title = "WakeLid"
             p.styleMask = [.titled, .closable, .miniaturizable]
             p.level = .floating
             p.isReleasedWhenClosed = false
@@ -151,7 +151,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
 
     func atualizarIcone() {
         let nome = tampaCache ? "laptopcomputer" : (assercao.ativa ? "cup.and.saucer.fill" : "cup.and.saucer")
-        let img = NSImage(systemSymbolName: nome, accessibilityDescription: "Acordado")
+        let img = NSImage(systemSymbolName: nome, accessibilityDescription: "WakeLid")
         img?.isTemplate = true
         item.button?.image = img
     }

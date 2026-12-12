@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>io.github.moisesfernandes2921.acordado</string>
+<key>CFBundleIdentifier</key><string>io.github.moisesfernandes2921.wakelid</string>
 <key>CFBundleDevelopmentRegion</key><string>en</string>
 <key>CFBundleLocalizations</key><array><string>en</string><string>pt-BR</string></array>
-<key>CFBundleName</key><string>Acordado</string>
-<key>CFBundleDisplayName</key><string>Acordado</string>
+<key>CFBundleName</key><string>WakeLid</string>
+<key>CFBundleDisplayName</key><string>WakeLid</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
-<key>CFBundleExecutable</key><string>Acordado</string>
+<key>CFBundleExecutable</key><string>WakeLid</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>CFBundleShortVersionString</key><string>1.0</string>

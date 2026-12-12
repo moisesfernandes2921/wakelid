@@ -1,18 +1,27 @@
-# Acordado
+# WakeLid
+
+App de barra de menus para macOS que mantém o Mac acordado, inclusive com a tampa fechada. (antes chamado Acordado)
 
 [English](README.md)
 
-App de barra de menus para macOS que mantém o Mac acordado, inclusive com a tampa fechada.
+![Painel do WakeLid](preview/panel-light-lid-with-permission.png)
 
-## Por que existe
+## Por que eu criei
 
-Eu deixo o Mac trabalhando à noite: transcrição, tradução, renderização de vídeo. E queria fechar a tampa e ir dormir.
+Eu deixo o Mac trabalhando à noite (transcrição de reuniões, tradução, renderização de vídeo) e queria fechar a tampa e ir dormir.
 
-Os apps de "manter acordado" que eu usava, como o caffeinate da Apple e o KeepingYouAwake, seguram o Mac com a tampa aberta, mas quando a tampa fecha ele dorme do mesmo jeito. A única chave que segura de verdade é `pmset disablesleep`, que exige administrador. Então toda noite eu abria o terminal, digitava `sudo pmset -a disablesleep 1`, e no dia seguinte precisava lembrar de voltar para `0`. Quando eu esquecia, o Mac ficava dias sem dormir.
+Toda noite eu abria o Terminal e digitava `sudo pmset -a disablesleep 1`; no dia seguinte tinha que lembrar de voltar para `0`. Quando eu esquecia, o Mac ficava dias sem dormir.
 
-Então fiz o Acordado: um clique na barra de menus, com prazo para desligar sozinho ("até amanhã 07:00") e corte se a bateria ficar baixa. A senha é pedida uma vez só, para instalar uma regra que libera exatamente esse comando, e mais nada.
+Por isso fiz o WakeLid: um clique na barra de menus, com prazo para desligar sozinho e corte se a bateria ficar baixa. A senha é pedida uma vez só.
 
-![Painel do Acordado](preview/panel-light-lid-with-permission.png)
+## Por que o caffeinate (e apps parecidos) não funcionam com a tampa fechada
+
+- O `caffeinate` e apps como o KeepingYouAwake criam "power assertions" (`IOPMAssertion`, por exemplo `PreventUserIdleSystemSleep`). Segundo o `man caffeinate`, elas alteram o comportamento de sono do sistema, como impedir o sono por inatividade.
+- Fechar a tampa não é inatividade: o macOS põe o Mac para dormir de qualquer jeito.
+- O `caffeinate -s` só vale na tomada: o `man caffeinate` diz que essa assertion "is valid only when system is running on AC power".
+- O modo "tampa fechada" oficial da Apple (closed-display ou clamshell mode) exige carregador, monitor externo e teclado/mouse externos. Isso vem da documentação de suporte da Apple, não dos manuais.
+- A única chave que eu conheço que segura o Mac com a tampa fechada sem nada disso é `pmset -a disablesleep 1` (aparece como `SleepDisabled` em `pmset -g`), e ela exige administrador. É uma chave não documentada: o `man pmset` do macOS não menciona `disablesleep`, então ela pode mudar numa versão futura.
+- O WakeLid usa os dois: assertion para "Manter acordado" (sem senha) e `disablesleep` para "Tampa fechada".
 
 ## Modos
 
@@ -23,7 +32,7 @@ Os dois modos aceitam prazo (de 5 min a 8 h, "até 07:00" ou sem limite).
 
 ## Desligamento automático
 
-O Acordado desliga os modos sozinho quando:
+O WakeLid desliga os modos sozinho quando:
 
 - o prazo escolhido termina;
 - a bateria cai abaixo do limite (10-90%, padrão 20%) fora da tomada;
@@ -41,7 +50,7 @@ As duas proteções podem ser desligadas no painel. Você recebe uma notificaç�
 
 ```bash
 ./test.sh                     # testes da lógica pura
-./build.sh                    # compila, assina (ad hoc), instala em ~/Applications/Acordado.app e abre
+./build.sh                    # compila, assina (ad hoc), instala em ~/Applications/WakeLid.app e abre
 NO_INSTALL=1 ./build.sh       # só compila, em build-staging/
 SIGN_IDENTITY="Meu Cert" ./build.sh   # assina com uma identidade de assinatura em vez de ad hoc
 ```
@@ -50,21 +59,21 @@ A interface é em inglês por padrão e também em português do Brasil (`Resour
 
 ## Baixar
 
-Baixe o `Acordado-1.0.0.dmg` na [última versão](https://github.com/moisesfernandes2921/acordado/releases/latest), abra e arraste o Acordado para Aplicativos. Apple Silicon (arm64), macOS 14 ou mais novo. A primeira abertura precisa do passo abaixo.
+Baixe o `WakeLid-1.0.0.dmg` na [última versão](https://github.com/moisesfernandes2921/wakelid/releases/latest), abra e arraste o WakeLid para Aplicativos. Apple Silicon (arm64), macOS 14 ou mais novo. A primeira abertura precisa do passo abaixo.
 
 ## Instalando um app não assinado
 
 O app não é notarizado. Se você baixou um build em vez de compilar, o macOS vai se recusar a abrir na primeira vez:
 
-1. Tente abrir o Acordado uma vez (vai ser bloqueado).
-2. Abra **Ajustes do Sistema → Privacidade e Segurança**, role até a seção Segurança e clique em **Abrir Mesmo Assim** ao lado do Acordado.
+1. Tente abrir o WakeLid uma vez (vai ser bloqueado).
+2. Abra **Ajustes do Sistema → Privacidade e Segurança**, role até a seção Segurança e clique em **Abrir Mesmo Assim** ao lado do WakeLid.
 3. Confirme com a senha ou o Touch ID.
 
 No macOS 15 ou mais novo, clique direito → Abrir não basta mais. Compilar no seu próprio Mac evita isso.
 
 ## Segurança
 
-Você deve saber exatamente o que este app pede. A única coisa privilegiada que ele faz é instalar (e remover) um arquivo, `/etc/sudoers.d/acordado`, com este conteúdo (aqui para o usuário `alice`):
+Você deve saber exatamente o que este app pede. A única coisa privilegiada que ele faz é instalar (e remover) um arquivo, `/etc/sudoers.d/wakelid`, com este conteúdo (aqui para o usuário `alice`):
 
 ```
 alice ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1
@@ -81,7 +90,7 @@ Como é instalado:
 Para remover, use **Remover permissão** no app, ou rode:
 
 ```bash
-sudo rm /etc/sudoers.d/acordado
+sudo rm /etc/sudoers.d/wakelid
 sudo pmset -a disablesleep 0   # garante que o Mac volte a poder dormir
 ```
 

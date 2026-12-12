@@ -24,7 +24,7 @@ final class PanelModel: ObservableObject {
     @Published var loginOn = false
     @Published var agora = Date()
 
-    /// Minutos do chip oculto de teste (ACORDADO_TESTE_MINUTOS).
+    /// Minutos do chip oculto de teste (WAKELID_TESTE_MINUTOS).
     var teste: Int?
     var onAcao: ((Acao) -> Void)?
     var calendario = Calendar.current

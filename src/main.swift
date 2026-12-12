@@ -1,6 +1,6 @@
 import AppKit
 
-// Teste sem interface: cria a assertion por 5 s e sai (conferir com pmset -g assertions | grep Acordado)
+// Teste sem interface: cria a assertion por 5 s e sai (conferir com pmset -g assertions | grep WakeLid)
 if CommandLine.arguments.contains("--teste-assercao") {
     let a = Assercao()
     a.ligar(telaLigada: CommandLine.arguments.contains("--tela"))

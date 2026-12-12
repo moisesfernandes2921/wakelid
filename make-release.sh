@@ -1,9 +1,9 @@
 #!/bin/bash
-# Builds dist/Acordado-1.0.0.dmg (+ .sha256) from build.sh output. Does not install or launch the app. Ad hoc signature.
+# Builds dist/WakeLid-1.0.0.dmg (+ .sha256) from build.sh output. Does not install or launch the app. Ad hoc signature.
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION="1.0.0"
-NAME="Acordado"
+NAME="WakeLid"
 STAGE="dist/dmg-root"
 DMG="dist/$NAME-$VERSION.dmg"
 

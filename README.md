@@ -1,18 +1,27 @@
-# Acordado
+# WakeLid
+
+A macOS menu bar app that keeps your Mac awake, even with the lid closed. (formerly Acordado)
 
 [Português](README.pt-BR.md)
 
-A macOS menu bar app that keeps your Mac awake, even with the lid closed.
+![WakeLid panel](preview/panel-light-lid-with-permission.png)
 
-## Why this exists
+## Why I built it
 
-I leave my Mac working overnight: transcription, translation, video rendering. And I wanted to close the lid and go to bed.
+I leave my Mac working overnight (meeting transcription, translation, video rendering) and I wanted to close the lid and go to sleep.
 
-The keep-awake tools I used, like Apple's caffeinate and KeepingYouAwake, hold the Mac awake with the lid open, but once the lid closes it goes to sleep anyway. The only switch that really holds it is `pmset disablesleep`, which needs admin rights. So every night I opened Terminal, typed `sudo pmset -a disablesleep 1`, and the next day I had to remember to set it back to `0`. When I forgot, the Mac went days without sleeping.
+Every night I opened Terminal and typed `sudo pmset -a disablesleep 1`; the next day I had to remember to set it back to `0`. When I forgot, the Mac went days without sleeping.
 
-So I built Acordado ("awake" in Portuguese): one click in the menu bar, with a deadline so it turns itself off ("until 7:00 tomorrow") and a cutoff if the battery runs low. It asks for your password only once, to install a rule that allows exactly that command and nothing else.
+So I built WakeLid: one click in the menu bar, with a deadline so it turns itself off and a cutoff if the battery runs low. It asks for your password only once.
 
-![Acordado panel](preview/panel-light-lid-with-permission.png)
+## Why caffeinate (and similar apps) don't work with the lid closed
+
+- `caffeinate` and apps like KeepingYouAwake create power assertions (`IOPMAssertion`, e.g. `PreventUserIdleSystemSleep`). Per `man caffeinate`, these assertions alter the system's sleep behavior, such as preventing idle sleep.
+- Closing the lid is not idleness: macOS puts the Mac to sleep anyway.
+- `caffeinate -s` only helps on a charger: `man caffeinate` says that assertion "is valid only when system is running on AC power".
+- Apple's official closed-lid mode (closed-display or clamshell mode) requires a charger plus an external display and external keyboard/mouse. This comes from Apple's support documentation, not from the man pages.
+- The only switch I know of that keeps the Mac running with the lid closed and none of that is `pmset -a disablesleep 1` (it shows up as `SleepDisabled` in `pmset -g`), and it needs administrator rights. It is an undocumented key: `man pmset` on macOS does not mention `disablesleep`, so it could change in a future macOS release.
+- WakeLid uses both: a power assertion for "Keep awake" (no password), and `disablesleep` for "Lid closed".
 
 ## Modes
 
@@ -23,7 +32,7 @@ Both modes can have a time limit (5 min up to 8 h, "until 07:00", or no limit).
 
 ## Automatic shut-off
 
-Acordado turns the modes off on its own when:
+WakeLid turns the modes off on its own when:
 
 - the time limit you chose runs out;
 - the battery falls below your threshold (10-90%, default 20%) while unplugged;
@@ -41,7 +50,7 @@ The two protections can be switched off in the panel. You get a notification whe
 
 ```bash
 ./test.sh                     # unit tests for the pure logic
-./build.sh                    # build, sign ad hoc, install to ~/Applications/Acordado.app and open it
+./build.sh                    # build, sign ad hoc, install to ~/Applications/WakeLid.app and open it
 NO_INSTALL=1 ./build.sh       # build only, into build-staging/
 SIGN_IDENTITY="My Cert" ./build.sh   # sign with a code-signing identity instead of ad hoc
 ```
@@ -50,21 +59,21 @@ The interface is in English by default and also available in Brazilian Portugues
 
 ## Download
 
-Get `Acordado-1.0.0.dmg` from the [latest release](https://github.com/moisesfernandes2921/acordado/releases/latest), open it and drag Acordado to Applications. Apple Silicon (arm64), macOS 14 or later. The first launch needs the step below.
+Get `WakeLid-1.0.0.dmg` from the [latest release](https://github.com/moisesfernandes2921/wakelid/releases/latest), open it and drag WakeLid to Applications. Apple Silicon (arm64), macOS 14 or later. The first launch needs the step below.
 
 ## Installing an unsigned build
 
 The app is not notarized. If you downloaded a build instead of compiling it, macOS will refuse to open it at first:
 
-1. Try to open Acordado once (it will be blocked).
-2. Open **System Settings → Privacy & Security**, scroll to the Security section and click **Open Anyway** next to Acordado.
+1. Try to open WakeLid once (it will be blocked).
+2. Open **System Settings → Privacy & Security**, scroll to the Security section and click **Open Anyway** next to WakeLid.
 3. Confirm with your password or Touch ID.
 
 On macOS 15 and later, right-click → Open is no longer enough. Building from source on your own Mac avoids this.
 
 ## Security
 
-You should know exactly what this app asks for. The only privileged thing it ever does is install (and remove) one file, `/etc/sudoers.d/acordado`, with this content (here for the user `alice`):
+You should know exactly what this app asks for. The only privileged thing it ever does is install (and remove) one file, `/etc/sudoers.d/wakelid`, with this content (here for the user `alice`):
 
 ```
 alice ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1
@@ -81,7 +90,7 @@ How it is installed:
 To remove it, use **Remove permission** in the app, or run:
 
 ```bash
-sudo rm /etc/sudoers.d/acordado
+sudo rm /etc/sudoers.d/wakelid
 sudo pmset -a disablesleep 0   # make sure the Mac can sleep again
 ```
 

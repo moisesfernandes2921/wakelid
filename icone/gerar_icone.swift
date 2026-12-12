@@ -1,4 +1,4 @@
-// Ícone do Acordado (1024 px): squircle âmbar→marrom com xícara de café em traço branco.
+// Ícone do WakeLid (1024 px): squircle âmbar→marrom com xícara de café em traço branco.
 // Uso: swiftc gerar_icone.swift -o /tmp/gi && /tmp/gi saida-1024.png
 import AppKit
 let S: CGFloat = 1024

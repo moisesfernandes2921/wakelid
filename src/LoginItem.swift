@@ -2,9 +2,9 @@ import Foundation
 import ServiceManagement
 
 enum LoginItem {
-    static let label = "io.github.moisesfernandes2921.acordado"
+    static let label = "io.github.moisesfernandes2921.wakelid"
     static var plistURL: URL { FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/LaunchAgents/\(label).plist") }
-    static var exePath: String { NSHomeDirectory() + "/Applications/Acordado.app/Contents/MacOS/Acordado" }
+    static var exePath: String { NSHomeDirectory() + "/Applications/WakeLid.app/Contents/MacOS/WakeLid" }
 
     static var isEnabled: Bool {
         SMAppService.mainApp.status == .enabled || FileManager.default.fileExists(atPath: plistURL.path)

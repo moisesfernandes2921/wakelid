@@ -101,7 +101,7 @@ func parseSleepDisabled(_ saida: String) -> Bool {
 
 // MARK: permissão de administrador (regra do sudoers)
 
-let arquivoSudoers = "/etc/sudoers.d/acordado"
+let arquivoSudoers = "/etc/sudoers.d/wakelid"
 
 /// Nome de usuário aceito na regra do sudoers: 1–32 caracteres de [A-Za-z0-9._-], sem começar por "-" ou ".".
 /// (Maiúsculas são permitidas porque o macOS aceita nomes curtos assim; o sudoers diferencia maiúsculas.)
@@ -124,7 +124,7 @@ func regraSudoers(usuario: String) -> String? {
 func comandoInstalarSudoers(regra: String) -> String? {
     guard regra.range(of: "'") == nil, regra.hasSuffix("\n"), !regra.dropLast().contains("\n") else { return nil }
     let corpo = String(regra.dropLast())
-    return "T=$(/usr/bin/mktemp -t acordado) && /usr/bin/printf '%s\\n' '\(corpo)' > \"$T\" && /usr/sbin/visudo -cf \"$T\" && "
+    return "T=$(/usr/bin/mktemp -t wakelid) && /usr/bin/printf '%s\\n' '\(corpo)' > \"$T\" && /usr/sbin/visudo -cf \"$T\" && "
         + "/usr/bin/install -m 0440 -o root -g wheel \"$T\" \(arquivoSudoers); R=$?; /bin/rm -f \"$T\"; exit $R"
 }
 

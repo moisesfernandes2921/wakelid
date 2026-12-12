@@ -9,7 +9,7 @@ final class Assercao {
 
     func ligar(telaLigada: Bool) {
         desligar()
-        let nome = "Acordado" as CFString
+        let nome = "WakeLid" as CFString
         let r = IOPMAssertionCreateWithName("PreventUserIdleSystemSleep" as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn), nome, &sistemaID)
         if r != kIOReturnSuccess { log("Falha ao criar assertion de sistema: \(r)"); sistemaID = 0; return }
         if telaLigada {
